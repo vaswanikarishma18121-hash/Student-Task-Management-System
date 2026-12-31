@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+
+<!-- this same form is used for both Add and Edit -->
+<div class="form-box">
+  <h2><%= task ? 'Edit Task' : 'Add New Task' %></h2>
+
+  <form action="<%= task ? '/tasks/' + task._id + '/edit' : '/tasks' %>" method="POST">
+    <label>Title</label>
+    <input type="text" name="title" value="<%= task ? task.title : '' %>" required>
+
+    <label>Description</label>
+    <textarea name="description" rows="4"><%= task ? task.description : '' %></textarea>
+
+    <label>Category</label>
+    <select name="category">
+      <% ['Academic', 'Personal', 'Project', 'Exam', 'Other'].forEach(function(c) { %>
+        <option value="<%= c %>" <%= task && task.category === c ? 'selected' : '' %>><%= c %></option>
+      <% }) %>
+    </select>
+
+    <label>Due Date</label>
+    <input type="date" name="dueDate"
+           value="<%= task ? task.dueDate.toISOString().split('T')[0] : '' %>" required>
+
+    <label>Priority</label>
+    <select name="priority">
+      <% ['Low', 'Medium', 'High'].forEach(function(p) { %>
+        <option value="<%= p %>" <%= (task ? task.priority === p : p === 'Medium') ? 'selected' : '' %>><%= p %></option>
+      <% }) %>
+    </select>
+
+    <!-- status is only shown while editing -->
+    <% if (task) { %>
+      <label>Status</label>
+      <select name="status">
+        <% ['Pending', 'In Progress', 'Completed'].forEach(function(s) { %>
+          <option value="<%= s %>" <%= task.status === s ? 'selected' : '' %>><%= s %></option>
+        <% }) %>
+      </select>
+    <% } %>
+
+    <button type="submit"><%= task ? 'Update Task' : 'Add Task' %></button>
+    <a href="/tasks" class="reset">Cancel</a>
+  </form>
+</div>
+
+<%- include('partials/footer') %>

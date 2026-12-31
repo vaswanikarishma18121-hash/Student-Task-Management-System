@@ -1,0 +1,51 @@
+<%- include('partials/header') %>
+
+<h2>Welcome, <%= userName %>!</h2>
+
+<!-- count boxes -->
+<div class="cards">
+  <div class="card total">
+    <h3><%= total %></h3>
+    <p>Total Tasks</p>
+  </div>
+  <div class="card pending">
+    <h3><%= pending %></h3>
+    <p>Pending</p>
+  </div>
+  <div class="card progress">
+    <h3><%= inProgress %></h3>
+    <p>In Progress</p>
+  </div>
+  <div class="card done">
+    <h3><%= completed %></h3>
+    <p>Completed</p>
+  </div>
+</div>
+
+<!-- upcoming tasks -->
+<h3>Upcoming Tasks</h3>
+
+<% if (upcomingTasks.length === 0) { %>
+  <p>No upcoming tasks. <a href="/tasks/new">Add a new task</a></p>
+<% } else { %>
+  <table>
+    <tr>
+      <th>Title</th>
+      <th>Category</th>
+      <th>Due Date</th>
+      <th>Priority</th>
+      <th>Status</th>
+    </tr>
+    <% upcomingTasks.forEach(function(task) { %>
+      <tr>
+        <td><a href="/tasks/<%= task._id %>"><%= task.title %></a></td>
+        <td><%= task.category %></td>
+        <td><%= task.dueDate.toLocaleDateString('en-GB') %></td>
+        <td><span class="tag <%= task.priority.toLowerCase() %>"><%= task.priority %></span></td>
+        <td><%= task.status %></td>
+      </tr>
+    <% }) %>
+  </table>
+<% } %>
+
+<%- include('partials/footer') %>

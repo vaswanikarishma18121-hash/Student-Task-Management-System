@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+
+<div class="form-box">
+  <h2><%= task.title %></h2>
+
+  <p><b>Description:</b> <%= task.description || 'No description' %></p>
+  <p><b>Category:</b> <%= task.category %></p>
+  <p><b>Due Date:</b> <%= task.dueDate.toLocaleDateString('en-GB') %></p>
+  <p><b>Priority:</b> <span class="tag <%= task.priority.toLowerCase() %>"><%= task.priority %></span></p>
+  <p><b>Status:</b> <%= task.status %></p>
+
+  <!-- quick buttons to update progress -->
+  <form action="/tasks/<%= task._id %>/status" method="POST" class="inline-form">
+    <input type="hidden" name="status" value="In Progress">
+    <button type="submit" class="btn-small">Mark In Progress</button>
+  </form>
+  <form action="/tasks/<%= task._id %>/status" method="POST" class="inline-form">
+    <input type="hidden" name="status" value="Completed">
+    <button type="submit" class="btn-small success">Mark Completed</button>
+  </form>
+
+  <br><br>
+  <a href="/tasks/<%= task._id %>/edit" class="btn-small">Edit</a>
+  <a href="/tasks" class="reset">Back to tasks</a>
+</div>
+
+<%- include('partials/footer') %>

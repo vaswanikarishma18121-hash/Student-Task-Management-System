@@ -1,0 +1,74 @@
+<%- include('partials/header') %>
+
+<h2>My Tasks</h2>
+
+<!-- search and filter form -->
+<form action="/tasks" method="GET" class="filter-form">
+  <input type="text" name="search" placeholder="Search by title" value="<%= search %>">
+
+  <select name="category">
+    <option value="">All Categories</option>
+    <% ['Academic', 'Personal', 'Project', 'Exam', 'Other'].forEach(function(c) { %>
+      <option value="<%= c %>" <%= category === c ? 'selected' : '' %>><%= c %></option>
+    <% }) %>
+  </select>
+
+  <select name="priority">
+    <option value="">All Priorities</option>
+    <% ['Low', 'Medium', 'High'].forEach(function(p) { %>
+      <option value="<%= p %>" <%= priority === p ? 'selected' : '' %>><%= p %></option>
+    <% }) %>
+  </select>
+
+  <select name="status">
+    <option value="">All Status</option>
+    <% ['Pending', 'In Progress', 'Completed'].forEach(function(s) { %>
+      <option value="<%= s %>" <%= status === s ? 'selected' : '' %>><%= s %></option>
+    <% }) %>
+  </select>
+
+  <button type="submit">Search</button>
+  <a href="/tasks" class="reset">Reset</a>
+</form>
+
+<% if (tasks.length === 0) { %>
+  <p>No tasks found. <a href="/tasks/new">Add a task</a></p>
+<% } else { %>
+  <table>
+    <tr>
+      <th>Title</th>
+      <th>Category</th>
+      <th>Due Date</th>
+      <th>Priority</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+    <% tasks.forEach(function(task) { %>
+      <tr>
+        <td><a href="/tasks/<%= task._id %>"><%= task.title %></a></td>
+        <td><%= task.category %></td>
+        <td><%= task.dueDate.toLocaleDateString('en-GB') %></td>
+        <td><span class="tag <%= task.priority.toLowerCase() %>"><%= task.priority %></span></td>
+        <td>
+          <!-- small form to change status quickly -->
+          <form action="/tasks/<%= task._id %>/status" method="POST" class="inline-form">
+            <select name="status" onchange="this.form.submit()">
+              <% ['Pending', 'In Progress', 'Completed'].forEach(function(s) { %>
+                <option value="<%= s %>" <%= task.status === s ? 'selected' : '' %>><%= s %></option>
+              <% }) %>
+            </select>
+          </form>
+        </td>
+        <td>
+          <a href="/tasks/<%= task._id %>/edit" class="btn-small">Edit</a>
+          <form action="/tasks/<%= task._id %>/delete" method="POST" class="inline-form"
+                onsubmit="return confirm('Are you sure you want to delete this task?')">
+            <button type="submit" class="btn-small danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+<% } %>
+
+<%- include('partials/footer') %>
